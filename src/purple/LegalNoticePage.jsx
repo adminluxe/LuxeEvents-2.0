@@ -23,6 +23,7 @@ export default function LegalNoticePage({ language }) {
           <div><dt>{page.labels.form}</dt><dd>{siteConfig.legalForm}</dd></div>
           <div><dt>{page.labels.address}</dt><dd>{siteConfig.legalAddress}</dd></div>
           <div><dt>{page.labels.registration}</dt><dd>{siteConfig.legalRegistration}</dd></div>
+          <div><dt>{language === "fr" ? "Autorisation d’établissement" : "Business permit"}</dt><dd>{siteConfig.businessPermit} — {language === "fr" ? "activités et services commerciaux" : "commercial activities and services"}</dd></div>
           <div><dt>{page.labels.email}</dt><dd>{siteConfig.legalEmail}</dd></div>
           <div><dt>{page.labels.phone}</dt><dd>{siteConfig.legalPhone}</dd></div>
         </dl>
