@@ -23,6 +23,7 @@ export default function PrivacyPage({ language }) {
       <section className="legal-section">
         <h2>{page.sections.controller}</h2>
         <p>{siteConfig.legalName}<br />{siteConfig.legalAddress}<br />{siteConfig.privacyEmail}</p>
+        <p>{language === "fr" ? "La société est responsable des traitements dont elle détermine les finalités et les moyens. Les demandes relatives aux traitements antérieurs ou à un autre responsable peuvent être orientées vers le responsable concerné." : "The company is the controller for processing for which it determines the purposes and means. Requests concerning earlier processing or another controller may be directed to the relevant controller."}</p>
       </section>
       <section className="legal-section"><h2>{page.sections.data}</h2><p>{page.dataText}</p></section>
       <section className="legal-section"><h2>{page.sections.legalBasis}</h2><p>{page.legalBasisText}</p></section>

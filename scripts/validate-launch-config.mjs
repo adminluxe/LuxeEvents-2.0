@@ -32,6 +32,17 @@ const required = [
 
 const missing = new Set(required.filter((key) => !String(values[key] || "").trim()));
 const failures = [...missing].map((key) => `${key} is missing`);
+const canonicalIdentity = {
+  VITE_LEGAL_NAME: "Purple Orchid Group S.à r.l.",
+  VITE_LEGAL_ADDRESS: "14, rue de la Fonderie, L-1531 Luxembourg",
+  VITE_LEGAL_REGISTRATION: "RCS Luxembourg B315464",
+};
+const normaliseIdentity = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+for (const [key, canonical] of Object.entries(canonicalIdentity)) {
+  if (!missing.has(key) && normaliseIdentity(values[key]) !== normaliseIdentity(canonical)) {
+    failures.push(`${key} does not match the canonical corporate identity`);
+  }
+}
 const privacyEmail = String(values.VITE_PRIVACY_EMAIL || values.VITE_LEGAL_EMAIL || "").trim();
 const contactEmail = String(values.VITE_CONTACT_EMAIL || "").trim();
 const contactEndpoint = String(values.VITE_CONTACT_ENDPOINT || "").trim();

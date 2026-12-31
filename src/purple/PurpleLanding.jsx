@@ -6,6 +6,7 @@ import { content } from "./content.js";
 import { legalContent } from "./legalContent.js";
 import { pageMeta } from "./pageMeta.js";
 import usePageMeta from "./usePageMeta.js";
+import { corporateIdentity } from "./siteConfig.js";
 
 function SectionHeading({ eyebrow, title, text }) {
   return (
@@ -126,6 +127,7 @@ export default function PurpleLanding({ language }) {
           <span>© {new Date().getFullYear()} Purple Events</span>
           <span className="footer-separator" aria-hidden="true">·</span>
           <span>{copy.groupInitiative}</span>
+          <span><a href={corporateIdentity.website}>{corporateIdentity.name}</a> · {corporateIdentity.registration} · {language === "fr" ? "Autorisation d’établissement" : "Business permit"} {corporateIdentity.permit} · {corporateIdentity.address}</span>
         </div>
       </footer>
     </div>
